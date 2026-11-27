@@ -112,25 +112,19 @@ npm run dev
 ---
 
 ## 🚀 Остання робота
-### 19 листопада 2026 — авторизація, маршрутизація та каталог курсів
+### 19 листопада 2026 — практична робота: захищені сторінки профілю, завдань та розкладу
 
-Сьогоднішні зміни об'єднують інтерфейс дашборда, авторизацію та пошук курсів у цілісний застосунок.
+Виконано практичну роботу з реалізації захищених маршрутів на основі вивченого матеріалу з класної роботи:
 
-#### 🔐 Авторизація та маршрутизація
-* Налаштовано маршрути для головної сторінки, входу, захищеного дашборда та каталогу курсів у [router.tsx](./itstep-react-project/src/router.tsx).
-* Додано спільний макет з навігацією та місцем для вкладених сторінок у [MainLayout.tsx](./itstep-react-project/src/layouts/MainLayout.tsx).
-* Розділено доступ до публічних і захищених сторінок за допомогою [PublicRoute.tsx](./itstep-react-project/src/components/PublicRoute.tsx), [ProtectedRoute.tsx](./itstep-react-project/src/components/ProtectedRoute.tsx) та перевірки поточного користувача в [useAuth.tsx](./itstep-react-project/src/hooks/useAuth.tsx).
-* Підключено сторінки привітання та входу: [HomePage.tsx](./itstep-react-project/src/pages/HomePage.tsx), [LoginPage.tsx](./itstep-react-project/src/pages/LoginPage.tsx) і [LoginForm.tsx](./itstep-react-project/src/components/LoginForm.tsx).
-* Винесено запуск роутера в [main.tsx](./itstep-react-project/src/main.tsx), а навігацію до дашборда й каталогу — у [Header.tsx](./itstep-react-project/src/components/Header.tsx).
-
-#### 📚 Дашборд і каталог курсів
-* Основний інтерфейс винесено зі [старого App.tsx](./itstep-react-project/src/App.tsx) в окрему [DashboardPage.tsx](./itstep-react-project/src/pages/DashboardPage.tsx).
-* Додано сторінку пошуку курсів із debounce-введенням, синхронізацією запиту з URL та відображенням станів завантаження й помилок у [CoursesSearchPage.tsx](./itstep-react-project/src/pages/CoursesSearchPage.tsx).
-* Розширено локальний Express API: логіка входу та оновлення токенів, дані курсів і пошук курсів обробляються в [server.js](./itstep-react-project/server.js); локальні дані зберігаються в [courses.json](./itstep-react-project/courses.json).
-* Налаштовано Vite proxy для API та alias `@` у [vite.config.ts](./itstep-react-project/vite.config.ts).
-
-#### ✅ Перевірка
-* `npm run build` — збірка пройшла успішно.
-
+#### 🔐 Захищені сторінки та маршрутизація
+* **Редагування профілю**: створено сторінку [EditProfilePage.tsx](./itstep-react-project/src/pages/EditProfilePage.tsx) (захищений шлях `/profile` та `/profile/edit`) з формою редагування та карткою поточних даних студента.
+* **Домашні завдання та Завдання**: створено сторінку [AssignmentsPage.tsx](./itstep-react-project/src/pages/AssignmentsPage.tsx) (захищений шлях `/assignments` та `/tasks`) зі списком домашніх завдань, практичними роботами, фільтрацією та асинхронним переглядом деталей через `Suspense`.
+* **Розклад занять**: створено сторінку [SchedulePage.tsx](./itstep-react-project/src/pages/SchedulePage.tsx) (захищений шлях `/schedule`) з фільтрацією онлайн/офлайн пар, прямими посиланнями на Zoom та планувальником нагадувань.
+* **Централізована навігація**: додано інтерактивні посилання для всіх розділів у [Header.tsx](./itstep-react-project/src/components/Header.tsx) та зареєстровано захищені маршрути під `ProtectedRoute` у [router.tsx](./itstep-react-project/src/router.tsx).
+* Винесено статичні списки занять та завдань у структуровані модулі даних [lessons.ts](./itstep-react-project/src/data/lessons.ts) та [homework.ts](./itstep-react-project/src/data/homework.ts).
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої чи практичної роботи:
+
+![Немає фото](images/1.png)
+![Немає фото](images/2.png)
+![Немає фото](images/3.png)
