@@ -3,6 +3,9 @@ import { createBrowserRouter } from "react-router";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
+import EditProfilePage from "./pages/EditProfilePage";
+import AssignmentsPage from "./pages/AssignmentsPage";
+import SchedulePage from "./pages/SchedulePage";
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
@@ -19,6 +22,26 @@ export const router = createBrowserRouter([
           {
             path: "/dashboard",
             element: <DashboardPage />,
+          },
+          {
+            path: "/profile",
+            element: <EditProfilePage />,
+          },
+          {
+            path: "/profile/edit",
+            element: <EditProfilePage />,
+          },
+          {
+            path: "/assignments",
+            element: <AssignmentsPage />,
+          },
+          {
+            path: "/tasks",
+            element: <AssignmentsPage />,
+          },
+          {
+            path: "/schedule",
+            element: <SchedulePage />,
           },
         ],
       },

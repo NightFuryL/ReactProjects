@@ -1,10 +1,11 @@
 import { Suspense, useState } from "react";
+import { Link } from "react-router";
 
 import { useQuery } from "@tanstack/react-query";
 import { type CourseDetails } from "../data/courses";
 import api from "../api/client";
 import CourseProgressWrapper from "../components/CourseProgress/CourseProgressWrapper";
-import EditProfileForm from "../components/EditProfileForm";
+//import EditProfileForm from "../components/EditProfileForm";
 
 import { Toaster } from "react-hot-toast";
 //import Header from "../components/Header";
@@ -167,16 +168,19 @@ export default function DashboardPage() {
 
   return (
     <div className="App p-4 max-w-7xl mx-auto">
-      {/* Шапка студента */}
-
-      <EditProfileForm />
-
       {/* Головна сітка: Сайдбар зліва + Контент справа */}
       <div className="flex flex-col lg:flex-row gap-6 items-start">
         {/* Сайдбар: Єдиний акуратний блок студента + прогрес курсу + таймер */}
         <aside className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
           {/* Картка студента (UserProfile) */}
           <UserProfile />
+
+          <Link
+            to="/profile"
+            className="text-center text-xs font-semibold py-2 px-3 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors"
+          >
+            ✏️ Редагувати профіль
+          </Link>
 
           {/* Віджет групи та статусу з кнопкою перемикання */}
           <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
@@ -242,6 +246,11 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
             {/* Секція: Мої домашні завдання */}
             <Section title="Мої домашні завдання">
+              <div className="flex justify-end mb-2">
+                <Link to="/assignments" className="text-xs text-blue-600 hover:underline font-medium">
+                  Всі завдання →
+                </Link>
+              </div>
               <div className="cards-list">
                 {homeworkList.map((hw) => (
                   <HomeworkCard
@@ -258,6 +267,11 @@ export default function DashboardPage() {
 
             {/* Секція: Мої заняття */}
             <Section title="Мої заняття (Розклад)">
+              <div className="flex justify-end mb-2">
+                <Link to="/schedule" className="text-xs text-blue-600 hover:underline font-medium">
+                  Повний розклад →
+                </Link>
+              </div>
               <div className="lessons-list">
                 {lessonsData.map((lesson) => (
                   <LessonCard
