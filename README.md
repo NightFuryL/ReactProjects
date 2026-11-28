@@ -26,6 +26,7 @@
 ### Основний технологічний стек:
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide React
+- **Управління станом:** Redux Toolkit, React Context API, TanStack Query (React Query)
 - **Форми та валідація:** React Hook Form, Zod, React Select
 - **Мережевий шар:** Axios (з автоматичними перехоплювачами / Interceptors)
 - **Сповіщення:** React Hot Toast
@@ -121,20 +122,24 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### 19 листопада 2026 — домашня робота: захищені сторінки профілю, завдань та розкладу
+### 26 листопада 2026 — класна робота: глобальний стан Redux Toolkit та перемикання теми (ThemeContext)
 
-Сьогоднішні зміни реалізують окрему сторінку деталей курсу з навчальною програмою та інтерактивною системою відгуків, а також захищені маршрути для студента:
+Сьогоднішні зміни реалізують централізоване управління станом курсів через Redux Toolkit та підтримку світлої/темної теми через React Context API:
 
-#### 📚 Сторінка деталей курсу та модулі
-* Створено окрему сторінку [CourseDetailsPage.tsx](./itstep-react-project/src/pages/CourseDetailsPage.tsx) на маршруті `/courses/:id`.
-* Відображається повна інформація про курс: назва, детальний опис, картка викладача, індикатор загального прогресу та інтерактивний список навчальних модулів із відмітками проходження.
-* Налаштовано зручну навігацію: повернення до каталогу курсів та швидкий перехід до деталей курсу з дашборду через [CourseProgress.tsx](./itstep-react-project/src/components/CourseProgress/CourseProgress.tsx).
+#### 🎨 Підтримка тем (ThemeContext та перемикач)
+* Створено [ThemeContext.tsx](./itstep-react-project/src/context/ThemeContext.tsx) для збереження та перемикання поточної теми (`light` / `dark`) через `useThemeState` та `useThemeDispatch`.
+* Реалізовано компонент-перемикач [ThemeSwitch.tsx](./itstep-react-project/src/components/ThemeSwitch.tsx) у шапці додатку.
+* У [MainLayout.tsx](./itstep-react-project/src/layouts/MainLayout.tsx) стилі контейнера адаптовано під вибрану тему.
 
-#### 💬 Секція відгуків (тільки для авторизованих користувачів)
-* Розширено компонент [CourseReview.tsx](./itstep-react-project/src/components/CourseReview.tsx) з інтеграцією перевірки авторизації через [useAuth.tsx](./itstep-react-project/src/hooks/useAuth.tsx).
-* **Авторизовані студенти** мають доступ до інтерактивної форми: вибір рейтингу від 1 до 5 зірок, введення тексту вражень та моментальна публікація відгуку з оновленням загального рейтингу курсу.
-* **Неавторизовані користувачі** бачать інформаційне попередження із пропозицією увійти до свого облікового запису та можуть лише переглядати відгуки інших студентів.
-* Підготовлено початкову базу відгуків для курсів у [reviews.ts](./itstep-react-project/src/data/reviews.ts).
+#### ⚡ Redux Toolkit: стан курсів та асинхронні операції
+* Налаштовано централізований [store.ts](./itstep-react-project/src/store/store.ts) та типізовані хуки `useAppDispatch` і `useAppSelector` у [hooks.ts](./itstep-react-project/src/store/hooks.ts).
+* Створено [coursesSlice.ts](./itstep-react-project/src/store/slices/coursesSlice.ts) зі станом списку курсів, обраного курсу, рядка пошуку та статусів завантаження.
+* Додано асинхронні санки:
+  - `fetchCoursesThunk` — підвантаження списку курсів з API.
+  - `toggleModuleThunk` — збереження статусу модуля на бекенді.
+* Реалізовано оптимістичне оновлення прогресу (`toggleModuleOptimistic`) у [CourseProgress.tsx](./itstep-react-project/src/components/CourseProgress/CourseProgress.tsx).
+* Додано бейдж [ModulesLeft.tsx](./itstep-react-project/src/components/ModulesLeft.tsx) у шапку сайту для підрахунку залишкових модулів з Redux store.
+* [DashboardPage.tsx](./itstep-react-project/src/pages/DashboardPage.tsx) переведено на взаємодію з Redux store (вибірка, фільтрація, зміна активного курсу), зберігши TanStack Query для завдань.
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої чи практичної роботи:
 

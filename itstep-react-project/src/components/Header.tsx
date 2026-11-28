@@ -1,4 +1,6 @@
 import { Link, NavLink } from "react-router";
+import ThemeSwitch from "./ThemeSwitch";
+import ModulesLeft from "./ModulesLeft";
 
 export default function Header() {
   const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -16,6 +18,10 @@ export default function Header() {
       >
         Електронний щоденник студента
       </Link>
+
+      <ModulesLeft />
+
+      <ThemeSwitch />
 
       <nav className="flex items-center gap-2 sm:gap-3 flex-wrap">
         <NavLink to="/dashboard" className={getNavLinkClass}>
