@@ -1,5 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import api from "../api/client";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchUserProfileThunk } from "@/store/slices/userSlice";
 
 export const fetchProfile = async () => {
   const response = await api.get("/api/update-profile");
@@ -15,26 +17,32 @@ export interface UserProfileProps {
 }
 
 export default function UserProfile({
-  fullName: fallbackFullName = "Лев",
-  phone: fallbackPhone = "+380 12 345 67 89",
-  email: fallbackEmail = "lvumba@gmail.com",
-  city: fallbackCity = "Одеса, Україна",
-  specialty: fallbackSpecialty = "Fullstack Developer",
+  fullName: propFullName,
+  phone: propPhone,
+  email: propEmail,
+  city: propCity,
+  specialty: propSpecialty,
 }: UserProfileProps) {
-  const { data: profile } = useQuery({
-    queryKey: ["profile"],
-    queryFn: fetchProfile,
-  });
+  const dispatch = useAppDispatch();
+  const { profile, status } = useAppSelector((state) => state.user);
 
-  const fullName = profile?.fullName || fallbackFullName;
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchUserProfileThunk());
+    }
+  }, [dispatch, status]);
+
+  const fullName = propFullName || profile?.fullName || "Лев";
   const phoneNumbers = profile?.phones
     ?.map((entry: { number: string }) => entry.number)
     .filter((number: string) => number.trim());
   const phones =
-    phoneNumbers?.length ? phoneNumbers : [profile?.phone || fallbackPhone];
-  const email = profile?.email || fallbackEmail;
-  const city = profile?.city || fallbackCity;
-  const specialty = profile?.specialty || fallbackSpecialty;
+    phoneNumbers && phoneNumbers.length > 0
+      ? phoneNumbers
+      : [propPhone || profile?.phone || "+380 12 345 67 89"];
+  const email = propEmail || profile?.email || "lvumba@gmail.com";
+  const city = propCity || profile?.city || "Одеса, Україна";
+  const specialty = propSpecialty || profile?.specialty || "Fullstack Developer";
 
   return (
     <div className="profile-card">

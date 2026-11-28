@@ -4,6 +4,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import api from "../api/client";
+import { useAppDispatch } from "@/store/hooks";
+import { updateProfile } from "@/store/slices/userSlice";
 
 const loginSchema = z.object({
   email: z
@@ -20,6 +22,7 @@ type ILoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const {
     register,
@@ -34,6 +37,15 @@ export default function LoginForm() {
     try {
       const response = await api.post("/api/login", data);
       console.log("Відправлені дані: ", response.data);
+
+      if (response.data?.user) {
+        dispatch(
+          updateProfile({
+            email: response.data.user.email || data.email,
+            fullName: response.data.user.name || "Студент",
+          }),
+        );
+      }
 
       navigate("/dashboard", { replace: true });
     } catch (error) {

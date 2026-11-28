@@ -1,8 +1,11 @@
 import { Link, NavLink } from "react-router";
 import ThemeSwitch from "./ThemeSwitch";
 import ModulesLeft from "./ModulesLeft";
+import { useAppSelector } from "@/store/hooks";
 
 export default function Header() {
+  const user = useAppSelector((state) => state.user.profile);
+
   const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
       isActive
@@ -19,9 +22,24 @@ export default function Header() {
         Електронний щоденник студента
       </Link>
 
-      <ModulesLeft />
+      <div className="flex items-center gap-3">
+        <ModulesLeft />
 
-      <ThemeSwitch />
+        <Link
+          to="/profile"
+          className="flex items-center gap-2 bg-blue-800/80 hover:bg-blue-700/80 border border-blue-600/50 px-3 py-1.5 rounded-full text-sm transition-colors"
+          title="Глобальний стан: Профіль користувача"
+        >
+          <div className="w-6 h-6 rounded-full bg-amber-400 text-blue-950 font-bold flex items-center justify-center text-xs">
+            {user?.fullName ? user.fullName.charAt(0) : "С"}
+          </div>
+          <span className="text-blue-100 font-medium hidden sm:inline">
+            {user?.fullName || "Користувач"}
+          </span>
+        </Link>
+
+        <ThemeSwitch />
+      </div>
 
       <nav className="flex items-center gap-2 sm:gap-3 flex-wrap">
         <NavLink to="/dashboard" className={getNavLinkClass}>

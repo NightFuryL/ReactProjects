@@ -122,30 +122,11 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### 26 листопада 2026 — класна робота: глобальний стан Redux Toolkit та перемикання теми (ThemeContext)
-
-Сьогоднішні зміни реалізують централізоване управління станом курсів через Redux Toolkit та підтримку світлої/темної теми через React Context API:
-
-#### 🎨 Підтримка тем (ThemeContext та перемикач)
-* Створено [ThemeContext.tsx](./itstep-react-project/src/context/ThemeContext.tsx) для збереження та перемикання поточної теми (`light` / `dark`) через `useThemeState` та `useThemeDispatch`.
-* Реалізовано компонент-перемикач [ThemeSwitch.tsx](./itstep-react-project/src/components/ThemeSwitch.tsx) у шапці додатку.
-* У [MainLayout.tsx](./itstep-react-project/src/layouts/MainLayout.tsx) стилі контейнера адаптовано під вибрану тему.
-
-#### ⚡ Redux Toolkit: стан курсів та асинхронні операції
-* Налаштовано централізований [store.ts](./itstep-react-project/src/store/store.ts) та типізовані хуки `useAppDispatch` і `useAppSelector` у [hooks.ts](./itstep-react-project/src/store/hooks.ts).
-* Створено [coursesSlice.ts](./itstep-react-project/src/store/slices/coursesSlice.ts) зі станом списку курсів, обраного курсу, рядка пошуку та статусів завантаження.
-* Додано асинхронні санки:
-  - `fetchCoursesThunk` — підвантаження списку курсів з API.
-  - `toggleModuleThunk` — збереження статусу модуля на бекенді.
-* Реалізовано оптимістичне оновлення прогресу (`toggleModuleOptimistic`) у [CourseProgress.tsx](./itstep-react-project/src/components/CourseProgress/CourseProgress.tsx).
-* Додано бейдж [ModulesLeft.tsx](./itstep-react-project/src/components/ModulesLeft.tsx) у шапку сайту для підрахунку залишкових модулів з Redux store.
-* [DashboardPage.tsx](./itstep-react-project/src/pages/DashboardPage.tsx) переведено на взаємодію з Redux store (вибірка, фільтрація, зміна активного курсу), зберігши TanStack Query для завдань.
+### Домашня робота за 26.11.2026 (hw-26-11-2026):
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої чи практичної роботи:
 
 ![Немає фото](images/1.png)
 >
 ![Немає фото](images/2.png)
->
-![Немає фото](images/3.png)
 >

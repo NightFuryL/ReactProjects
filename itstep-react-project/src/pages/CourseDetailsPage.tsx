@@ -2,8 +2,6 @@ import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
-  BookOpen,
-  User,
   CheckCircle2,
   Circle,
   Loader2,

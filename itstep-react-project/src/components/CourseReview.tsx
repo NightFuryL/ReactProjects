@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { Star, MessageSquarePlus, Lock, CheckCircle2, User } from "lucide-react";
+import { Star, MessageSquarePlus, Lock, CheckCircle2 } from "lucide-react";
 import toast from "react-hot-toast";
 import useAuth from "../hooks/useAuth";
 import { initialReviewsData, type Review } from "../data/reviews";
