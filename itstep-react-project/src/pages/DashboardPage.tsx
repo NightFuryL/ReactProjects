@@ -1,13 +1,11 @@
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { useQuery } from "@tanstack/react-query";
-import { type CourseDetails } from "../data/courses";
 import api from "../api/client";
 import CourseProgressWrapper from "../components/CourseProgress/CourseProgressWrapper";
 //import EditProfileForm from "../components/EditProfileForm";
 
-import { Toaster } from "react-hot-toast";
 //import Header from "../components/Header";
 //import CourseProgress from "./components/CourseProgress/CourseProgress";
 import CourseCard from "../components/CourseCard";
@@ -26,16 +24,12 @@ import AssignmentCard from "../components/AssignmentCard";
 import AssignmentDetails from "../components/AssignmentDetails";
 import AssignmentDetailsSkeleton from "../components/AssignmentDetailsSkeleton";
 import { assignmentsData, type Assignment } from "../data/assignments";
-
-const fetchCourses = async (): Promise<CourseDetails[]> => {
-  const response = await api.get("/api/courses/");
-
-  if (!response.status) {
-    throw new Error("Failed to fetch courses");
-  }
-
-  return response.data;
-};
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  fetchCoursesThunk,
+  selectCourse,
+  setSearchQuery,
+} from "@/store/slices/coursesSlice";
 
 const fetchAssignments = async (): Promise<Assignment[]> => {
   const response = await api.get("/api/assignments");
@@ -97,8 +91,15 @@ const lessonsData = [
 ];
 
 export default function DashboardPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  //const [isLoginModal, setIsLoginModal] = useState(false);
+  const dispatch = useAppDispatch();
+  const { items, selectedCourseId, searchQuery, status, error } =
+    useAppSelector((state) => state.courses);
+
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchCoursesThunk());
+    }
+  }, [status, dispatch]);
 
   // Профіль студента
   const [userProfile, setUserProfile] = useState({
@@ -130,41 +131,31 @@ export default function DashboardPage() {
     string | null
   >(null);
 
-  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
-
-  const { data, isPending, error, isError } = useQuery({
-    queryKey: ["courses"],
-    queryFn: fetchCourses,
-  });
-
   const { data: assignments = assignmentsData } = useQuery<Assignment[]>({
     queryKey: ["assignments"],
     queryFn: fetchAssignments,
   });
 
-  const filteredCourses = data
-    ? data.filter((course) =>
-        course.title.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
-    : [];
-
-  const courseContent = isPending ? (
-    <div className="text-gray-500">Завантажуємо курси...</div>
-  ) : isError ? (
-    <div className="text-rose-400">
-      Помилка при завантажені курсів: {error.message}
-    </div>
-  ) : filteredCourses.length != 0 ? (
-    filteredCourses.map((course) => (
-      <CourseCard
-        key={course.id}
-        title={course.title}
-        onSelect={() => setSelectedCourseId(course.id)}
-      />
-    ))
-  ) : (
-    <p className="text-gray-500">Курсів не знайдено.</p>
+  const filteredCourses = items.filter((c) =>
+    c.title.toLowerCase().includes(searchQuery.toLowerCase()),
   );
+
+  const coursesContent =
+    status === "loading" ? (
+      <div className="text-gray-500">Завантажуємо курси...</div>
+    ) : status === "failed" ? (
+      <div className="text-rose-400">Помилка завантаження курсів: {error}</div>
+    ) : filteredCourses.length > 0 ? (
+      filteredCourses.map((course) => (
+        <CourseCard
+          key={course.id}
+          {...course}
+          onSelect={() => dispatch(selectCourse(course.id))}
+        />
+      ))
+    ) : (
+      <p className="text-gray-500">Курсів не знайдено.</p>
+    );
 
   return (
     <div className="App p-4 max-w-7xl mx-auto">
@@ -230,7 +221,7 @@ export default function DashboardPage() {
                 type="text"
                 placeholder="Пошук курсів або викладача..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => dispatch(setSearchQuery(e.target.value))}
                 className="w-full max-w-sm px-3.5 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50 focus:bg-white transition-all"
               />
               {searchQuery && (
@@ -239,7 +230,7 @@ export default function DashboardPage() {
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap">{courseContent}</div>
+            <div className="flex flex-wrap">{coursesContent}</div>
           </Section>
 
           {/* Двоколонкова сітка: Домашні завдання зліва + Розклад занять справа */}
