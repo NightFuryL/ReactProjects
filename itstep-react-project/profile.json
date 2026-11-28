@@ -1,15 +1,12 @@
 {
   "fullName": "Lev",
-  "specialty": "Developer",
+  "specialty": "Fullstack Developer",
   "city": "Одеса, Україна",
-  "email": "lvumbapumba@gmail.com",
+  "email": "lvumba@gmail.com",
   "phone": "+380 12 345 67 89",
   "phones": [
     {
-      "number": "+380 11 111 11 11"
-    },
-    {
-      "number": "+380 22 222 22 22"
+      "number": "+380 12 345 67 89"
     }
   ],
   "languages": [
@@ -20,14 +17,6 @@
     {
       "value": "en",
       "label": "Англійська"
-    },
-    {
-      "value": "fr",
-      "label": "Французька"
-    },
-    {
-      "value": "de",
-      "label": "Німецька"
     }
   ],
   "socials": [

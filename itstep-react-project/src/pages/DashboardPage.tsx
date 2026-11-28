@@ -30,6 +30,7 @@ import {
   selectCourse,
   setSearchQuery,
 } from "@/store/slices/coursesSlice";
+import { updateProfile } from "@/store/slices/userSlice";
 
 const fetchAssignments = async (): Promise<Assignment[]> => {
   const response = await api.get("/api/assignments");
@@ -101,22 +102,11 @@ export default function DashboardPage() {
     }
   }, [status, dispatch]);
 
-  // Профіль студента
-  const [userProfile, setUserProfile] = useState({
-    name: "Лев",
-    group: "P-410",
-    specialty: "Fullstack Developer",
-    phone: "+380 12 345 67 89",
-    email: "lvumba@gmail.com",
-    city: "Одеса, Україна",
-    isOnline: true,
-  });
+  // Профіль студента з глобального стану Redux
+  const userProfile = useAppSelector((state) => state.user.profile);
 
   const handleTransfer = () => {
-    setUserProfile((prev) => ({
-      ...prev,
-      isOnline: !prev.isOnline,
-    }));
+    dispatch(updateProfile({ isOnline: !userProfile.isOnline }));
   };
 
   const handleTurnInHomework = (hwId: number) => {

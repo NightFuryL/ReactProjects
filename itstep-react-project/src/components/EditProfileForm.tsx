@@ -13,6 +13,11 @@ import toast from "react-hot-toast";
 import api from "@/api/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchProfile } from "./UserProfile";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  updateUserProfileThunk,
+  fetchUserProfileThunk,
+} from "@/store/slices/userSlice";
 
 const languageOptions = [
   { value: "uk", label: "Українська" },
@@ -93,32 +98,44 @@ export default function EditProfileForm() {
     name: "socials",
   });
 
+  const dispatch = useAppDispatch();
+  const { profile: userProfile, status: userStatus } = useAppSelector(
+    (state) => state.user,
+  );
+
   const { data: profileData } = useQuery({
     queryKey: ["profile"],
     queryFn: fetchProfile,
   });
 
   useEffect(() => {
-    if (profileData) {
+    if (userStatus === "idle") {
+      dispatch(fetchUserProfileThunk());
+    }
+  }, [dispatch, userStatus]);
+
+  useEffect(() => {
+    const dataToUse = userProfile || profileData;
+    if (dataToUse) {
       reset({
-        fullName: profileData.fullName || "",
-        specialty: profileData.specialty || "",
-        city: profileData.city || "",
-        email: profileData.email || "",
+        fullName: dataToUse.fullName || "",
+        specialty: dataToUse.specialty || "",
+        city: dataToUse.city || "",
+        email: dataToUse.email || "",
         phones:
-          profileData.phones && profileData.phones.length > 0
-            ? profileData.phones
-            : profileData.phone
-              ? [{ number: profileData.phone }]
+          dataToUse.phones && dataToUse.phones.length > 0
+            ? dataToUse.phones
+            : dataToUse.phone
+              ? [{ number: dataToUse.phone }]
               : [{ number: "" }],
-        languages: profileData.languages || [],
+        languages: dataToUse.languages || [],
         socials:
-          profileData.socials && profileData.socials.length > 0
-            ? profileData.socials
+          dataToUse.socials && dataToUse.socials.length > 0
+            ? dataToUse.socials
             : [{ name: "", url: "" }],
       });
     }
-  }, [profileData, reset]);
+  }, [userProfile, profileData, reset]);
 
   const updateProfileMutation = useMutation({
     mutationFn: async (formData: IEditProfileForm) => {
@@ -136,8 +153,18 @@ export default function EditProfileForm() {
     },
   });
 
-  const onSubmit: SubmitHandler<IEditProfileForm> = (data) => {
-    updateProfileMutation.mutate(data);
+  const onSubmit: SubmitHandler<IEditProfileForm> = async (data) => {
+    try {
+      // Збереження даних користувача у глобальний стан Redux
+      await dispatch(updateUserProfileThunk(data)).unwrap();
+      queryClient.setQueryData(["profile"], data);
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      toast.success("Дані користувача збережено у глобальний стан!");
+    } catch (error) {
+      console.error("Помилка збереження профілю у Redux: ", error);
+      // Fallback через мутацію, якщо бекенд відповідає інакше
+      updateProfileMutation.mutate(data);
+    }
   };
 
   return (
