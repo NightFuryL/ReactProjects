@@ -217,25 +217,23 @@ app.get('/api/courses/search', async (req, res) => {
         res.status(500).json({ message: 'Не вдалося виконати пошук' });
     }
 });
-app.get('/api/courses/:id', (req, res) => {
-    const token = req.cookies.accessToken;
+app.get('/api/courses/:id', async (req, res) => {
+    const courseId = req.params.id;
+    let targetCourse = courseDetailsData.find((c) => c.id == courseId);
 
-    if (!token) {
-        return res.status(401).json({ message: "Access token is missing" });
+    if (!targetCourse) {
+        try {
+            const allCourses = await readCoursesFromFile();
+            targetCourse = allCourses.find((c) => c.id == courseId);
+        } catch (e) {
+            console.error("Помилка читання courses.json:", e);
+        }
     }
 
-    jwt.verify(token, ACCESS_SECRET, (err) => {
-        if (err) {
-            return res.status(401).json({ message: "Token expired" });
-        }
+    if (!targetCourse) return res.status(404).json({ message: "Course not found" });
 
-        const courseId = req.params.id;
-        const targetCourse = courseDetailsData.find(c => c.id == courseId);
-        if (!targetCourse) return res.status(404).json({ message: "Course not found" });
-
-        res.json(targetCourse);
-    })
-})
+    res.json(targetCourse);
+});
 
 app.patch('/api/courses/:id/modules', (req, res) => {
     // 1. Логируем сам факт прихода запроса

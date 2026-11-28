@@ -1,4 +1,5 @@
 import { CheckCircle, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router";
 
 import type { CourseDetails } from "../../data/courses";
 import api from "../../api/client";
@@ -137,6 +138,13 @@ export default function CourseProgress({ courseId }: CourseProgressProps) {
             );
           })}
         </div>
+
+        <Link
+          to={`/courses/${courseId}`}
+          className="mt-4 block text-center text-xs font-semibold py-2 px-3 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors"
+        >
+          Детальна сторінка курсу та відгуки →
+        </Link>
       </div>
     </div>
   );

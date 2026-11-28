@@ -6,10 +6,11 @@ import DashboardPage from "./pages/DashboardPage";
 import EditProfilePage from "./pages/EditProfilePage";
 import AssignmentsPage from "./pages/AssignmentsPage";
 import SchedulePage from "./pages/SchedulePage";
+import CoursesSearchPage from "./pages/CoursesSearchPage";
+import CourseDetailsPage from "./pages/CourseDetailsPage";
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
-import CoursesSearchPage from "./pages/CoursesSearchPage";
 
 export const router = createBrowserRouter([
   {
@@ -61,6 +62,10 @@ export const router = createBrowserRouter([
       {
         path: "/search",
         element: <CoursesSearchPage />,
+      },
+      {
+        path: "/courses/:id",
+        element: <CourseDetailsPage />,
       },
     ],
   },
