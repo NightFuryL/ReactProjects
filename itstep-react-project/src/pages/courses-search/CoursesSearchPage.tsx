@@ -3,19 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Loader2, BookOpen } from "lucide-react";
 
-import api from "@/shared/api/client";
-
-interface SearchCourseResult {
-  id: string;
-  title: string;
-}
-
-const searchCourses = async (query: string): Promise<SearchCourseResult[]> => {
-  const response = await api.get<SearchCourseResult[]>("/api/courses/search", {
-    params: { q: query },
-  });
-  return response.data;
-};
+import { courseApi } from "@/entities/course";
 
 export function CoursesSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -48,7 +36,7 @@ export function CoursesSearchPage() {
     isError,
   } = useQuery({
     queryKey: ["courses-search", urlQuery],
-    queryFn: () => searchCourses(urlQuery),
+    queryFn: () => courseApi.search(urlQuery),
     enabled: urlQuery.length > 0,
   });
 

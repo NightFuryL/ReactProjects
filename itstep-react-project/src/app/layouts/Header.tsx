@@ -2,10 +2,11 @@ import { Link, NavLink } from "react-router";
 
 import { ThemeSwitch } from "@/features/theme-switch";
 import { ModulesLeft } from "@/entities/course";
+import { selectUserProfile } from "@/entities/user";
 import { useAppSelector } from "@/shared/model/redux";
 
 export default function Header() {
-  const user = useAppSelector((state) => state.user.profile);
+  const user = useAppSelector(selectUserProfile);
 
   const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${

@@ -1,6 +1,4 @@
-import type { CourseDetails } from "@/entities/course";
-
-export const courseDetailsData: CourseDetails[] = [
+export const courseDetailsData = [
   {
     id: "c1",
     title: "Основи HTML та CSS",

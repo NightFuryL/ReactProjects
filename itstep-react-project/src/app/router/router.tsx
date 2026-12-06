@@ -4,10 +4,10 @@ import { HomePage } from "@/pages/home";
 import { LoginPage } from "@/pages/login";
 import { DashboardPage } from "@/pages/dashboard";
 import { CoursesSearchPage } from "@/pages/courses-search";
-import EditProfilePage from "@/pages/EditProfilePage";
-import AssignmentsPage from "@/pages/AssignmentsPage";
-import SchedulePage from "@/pages/SchedulePage";
-import CourseDetailsPage from "@/pages/CourseDetailsPage";
+import { EditProfilePage } from "@/pages/edit-profile";
+import { AssignmentsPage } from "@/pages/assignments";
+import { SchedulePage } from "@/pages/schedule";
+import { CourseDetailsPage } from "@/pages/course-details";
 
 import { MainLayout } from "../layouts/MainLayout";
 

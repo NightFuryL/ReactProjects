@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 
 import { coursesReducer } from "@/entities/course";
-import userReducer from "./slices/userSlice";
+import { userReducer } from "@/entities/user";
 
 export const store = configureStore({
   reducer: {
