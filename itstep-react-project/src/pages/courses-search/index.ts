@@ -1,0 +1,1 @@
+export { CoursesSearchPage } from "./CoursesSearchPage";

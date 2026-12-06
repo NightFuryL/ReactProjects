@@ -1,4 +1,4 @@
-import EditProfileForm from "../components/EditProfileForm";
+import { EditProfileForm } from "@/features/edit-profile";
 import UserProfile from "../components/UserProfile";
 import "../App.css";
 

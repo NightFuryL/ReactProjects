@@ -1,8 +1,8 @@
 import React from "react";
 import { CheckCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import api from "../api/client";
-import type { Assignment } from "../data/assignments";
+import api from "../shared/api/client";
+import type { Assignment } from "../shared/api/mocks/assignments";
 import toast from "react-hot-toast";
 
 export interface AssignmentCardProps {
@@ -33,8 +33,9 @@ export default function AssignmentCard({
     onMutate: async () => {
       if (!id) return;
       await queryClient.cancelQueries({ queryKey: ["assignments"] });
-      const previousAssignments =
-        queryClient.getQueryData<Assignment[]>(["assignments"]);
+      const previousAssignments = queryClient.getQueryData<Assignment[]>([
+        "assignments",
+      ]);
 
       queryClient.setQueryData<Assignment[]>(["assignments"], (old) => {
         if (!old) return old;
@@ -92,9 +93,7 @@ export default function AssignmentCard({
       }`}
     >
       <div className="flex items-center justify-between gap-3 mb-1">
-        <h3 className="font-semibold text-gray-900 text-base">
-          {courseTitle}
-        </h3>
+        <h3 className="font-semibold text-gray-900 text-base">{courseTitle}</h3>
         {id && (
           <button
             type="button"

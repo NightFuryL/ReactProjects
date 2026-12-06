@@ -1,1 +1,1 @@
-export * from "./data/assignments";
+export * from "./shared/api/mocks/assignments";

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import LessonCard from "../components/LessonCard";
-import Section from "../components/Section";
+import { Section } from "@/shared/ui";
 import StudyReminder from "../components/StudyReminder";
-import { lessonsData } from "../data/lessons";
+import { lessonsData } from "../shared/api/mocks/lessons";
 import "../App.css";
 
 export default function SchedulePage() {
-  const [formatFilter, setFormatFilter] = useState<"all" | "online" | "offline">(
-    "all",
-  );
+  const [formatFilter, setFormatFilter] = useState<
+    "all" | "online" | "offline"
+  >("all");
 
   const filteredLessons = lessonsData.filter((lesson) => {
     if (formatFilter === "online") return lesson.isOnline;

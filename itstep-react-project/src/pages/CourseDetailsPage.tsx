@@ -8,10 +8,11 @@ import {
   GraduationCap,
   Sparkles,
 } from "lucide-react";
-import api from "../api/client";
-import { courseDetailsData, type CourseDetails } from "../data/courses";
+import api from "../shared/api/client";
+import { type CourseDetails } from "@/entities/course";
+import { courseDetailsData } from "@/shared/api/mocks/courses";
 import CourseReview from "../components/CourseReview";
-import Section from "../components/Section";
+import { Section } from "@/shared/ui";
 import "../App.css";
 
 const fetchCourseById = async (courseId: string): Promise<CourseDetails> => {
@@ -52,9 +53,12 @@ export default function CourseDetailsPage() {
     return (
       <div className="container mx-auto max-w-3xl px-4 py-16 text-center">
         <div className="p-8 bg-red-50 border border-red-200 rounded-2xl">
-          <h2 className="text-xl font-bold text-red-900 mb-2">Курс не знайдено</h2>
+          <h2 className="text-xl font-bold text-red-900 mb-2">
+            Курс не знайдено
+          </h2>
           <p className="text-sm text-red-700 mb-6">
-            За вказаним ідентифікатором ({id}) не знайдено жодного курсу або сталася помилка завантаження.
+            За вказаним ідентифікатором ({id}) не знайдено жодного курсу або
+            сталася помилка завантаження.
           </p>
           <Link
             to="/search"

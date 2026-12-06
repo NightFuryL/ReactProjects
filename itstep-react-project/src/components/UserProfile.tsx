@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import api from "../api/client";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { fetchUserProfileThunk } from "@/store/slices/userSlice";
+import api from "../shared/api/client";
+import { useAppDispatch, useAppSelector } from "@/shared/model/redux";
+import { fetchUserProfileThunk } from "@/app/store/slices/userSlice";
 
 export const fetchProfile = async () => {
   const response = await api.get("/api/update-profile");
@@ -42,7 +42,8 @@ export default function UserProfile({
       : [propPhone || profile?.phone || "+380 12 345 67 89"];
   const email = propEmail || profile?.email || "lvumba@gmail.com";
   const city = propCity || profile?.city || "Одеса, Україна";
-  const specialty = propSpecialty || profile?.specialty || "Fullstack Developer";
+  const specialty =
+    propSpecialty || profile?.specialty || "Fullstack Developer";
 
   return (
     <div className="profile-card">
