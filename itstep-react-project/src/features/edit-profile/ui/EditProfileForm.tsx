@@ -5,62 +5,25 @@ import {
   useFieldArray,
   Controller,
 } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, X } from "lucide-react";
 import Select from "react-select";
 import toast from "react-hot-toast";
-import api from "@/shared/api/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchProfile } from "@/components/UserProfile";
+
 import { useAppDispatch, useAppSelector } from "@/shared/model/redux";
 import {
-  updateUserProfileThunk,
   fetchUserProfileThunk,
-} from "@/app/store/slices/userSlice";
+  selectUserState,
+  updateUserProfileThunk,
+  userApi,
+} from "@/entities/user";
 
-const languageOptions = [
-  { value: "uk", label: "Українська" },
-  { value: "en", label: "Англійська" },
-  { value: "de", label: "Німецька" },
-  { value: "pl", label: "Польська" },
-  { value: "fr", label: "Французька" },
-  { value: "es", label: "Іспанська" },
-];
-
-const editProfileScheme = z.object({
-  fullName: z.string().min(1, "ПІБ обов'язкове"),
-  specialty: z.string().min(1, "Спеціальність обов'язкова"),
-  city: z.string().min(1, "Місто обов'язкове"),
-  email: z
-    .string()
-    .min(1, "Електронна пошта обов'язкова")
-    .email("Введіть коректну електронну пошту"),
-  phones: z.array(
-    z.object({
-      number: z.string().min(1, "Номер телефону обов'язковий"),
-    }),
-  ),
-  languages: z
-    .array(
-      z.object({
-        value: z.string(),
-        label: z.string(),
-      }),
-    )
-    .min(1, "Оберіть хоча б одну мову"),
-  socials: z.array(
-    z.object({
-      name: z.string().min(1, "Назва обов'язкова"),
-      url: z
-        .string()
-        .min(1, "Посилання обов'язкове")
-        .url("Введіть коректне посилання, наприклад https://instagram.com"),
-    }),
-  ),
-});
-
-type IEditProfileForm = z.infer<typeof editProfileScheme>;
+import {
+  editProfileSchema,
+  languageOptions,
+  type EditProfileFormValues,
+} from "../model/editProfileSchema";
 
 export function EditProfileForm() {
   const queryClient = useQueryClient();
@@ -71,8 +34,8 @@ export function EditProfileForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<IEditProfileForm>({
-    resolver: zodResolver(editProfileScheme),
+  } = useForm<EditProfileFormValues>({
+    resolver: zodResolver(editProfileSchema),
     defaultValues: {
       fullName: "",
       specialty: "",
@@ -99,13 +62,12 @@ export function EditProfileForm() {
   });
 
   const dispatch = useAppDispatch();
-  const { profile: userProfile, status: userStatus } = useAppSelector(
-    (state) => state.user,
-  );
+  const { profile: userProfile, status: userStatus } =
+    useAppSelector(selectUserState);
 
   const { data: profileData } = useQuery({
     queryKey: ["profile"],
-    queryFn: fetchProfile,
+    queryFn: userApi.getProfile,
   });
 
   useEffect(() => {
@@ -138,12 +100,11 @@ export function EditProfileForm() {
   }, [userProfile, profileData, reset]);
 
   const updateProfileMutation = useMutation({
-    mutationFn: async (formData: IEditProfileForm) => {
-      const response = await api.post("/api/update-profile", formData);
-      return response.data;
+    mutationFn: async (formData: EditProfileFormValues) => {
+      return await userApi.updateProfile(formData);
     },
     onSuccess: (data) => {
-      queryClient.setQueryData(["profile"], data?.data || data);
+      queryClient.setQueryData(["profile"], data);
       queryClient.invalidateQueries({ queryKey: ["profile"] });
       toast.success("Профіль успішно збережено!");
     },
@@ -155,7 +116,7 @@ export function EditProfileForm() {
     },
   });
 
-  const onSubmit: SubmitHandler<IEditProfileForm> = async (data) => {
+  const onSubmit: SubmitHandler<EditProfileFormValues> = async (data) => {
     try {
       // Збереження даних користувача у глобальний стан Redux
       await dispatch(updateUserProfileThunk(data)).unwrap();

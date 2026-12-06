@@ -11,3 +11,8 @@ export interface Module {
   name: string;
   isCompleted: boolean;
 }
+
+export interface SearchCourseResult {
+  id: string;
+  title: string;
+}

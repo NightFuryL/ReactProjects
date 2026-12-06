@@ -1,10 +1,16 @@
 export { CourseCard } from "./ui/CourseCard";
 export { CourseProgressWrapper } from "./ui/CourseProgressWrapper";
 export { ModulesLeft } from "./ui/ModulesLeft";
+export { courseApi } from "./api/coursesApi";
+export { calculateCourseProgress } from "./lib/calculateProgress";
+export {
+  selectCoursesState,
+  selectFilteredCourses,
+} from "./model/selectors";
 export {
   default as coursesReducer,
   fetchCoursesThunk,
   selectCourse,
   setSearchQuery,
 } from "./model/coursesSlice";
-export type { CourseDetails, Module } from "./model/types";
+export type { CourseDetails, Module, SearchCourseResult } from "./model/types";

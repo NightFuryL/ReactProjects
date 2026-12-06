@@ -69,12 +69,11 @@
 
 ### Структура робочої директорії [`itstep-react-project`](./itstep-react-project):
 
-- **`src/app/`** — ініціалізація застосунку: `App.tsx`, глобальні стилі `index.css`, лейаути (`Header`, `MainLayout`), роутинг (`router`, `ProtectedRoute`, `PublicRoute`) та конфігурація Redux store.
-- **`src/pages/`** — сторінки застосунку (`home`, `login`, `dashboard`, `courses-search` у FSD-структурі, а також `AssignmentsPage`, `CourseDetailsPage`, `EditProfilePage`, `SchedulePage`).
-- **`src/features/`** — інтерактивні бізнес-фічі з Public API (`auth`, `edit-profile`, `focus-timer`, `theme-switch`).
-- **`src/entities/`** — бізнес-сутності (`course`: `coursesApi`, `coursesSlice`, `selectors`, `lib`, UI-компоненти `CourseCard`, `CourseProgress`, `ModulesLeft`).
+- **`src/app/`** — ініціалізація застосунку: `App.tsx`, глобальні стилі (`index.css`, `App.css`), лейаути (`Header`, `MainLayout`), роутинг (`router`, `ProtectedRoute`, `PublicRoute`) та збірка Redux store (`store.ts`).
+- **`src/pages/`** — сторінки-слайси з Public API (`home`, `login`, `dashboard`, `courses-search`, `course-details`, `edit-profile`, `assignments`, `schedule`).
+- **`src/features/`** — інтерактивні бізнес-фічі з Public API (`auth`, `edit-profile`, `focus-timer`, `theme-switch`, `course-review`, `study-reminder`, `study-logs`).
+- **`src/entities/`** — бізнес-сутності з `api/`, `lib/`, `model/`, `ui/` та `index.ts` (`course`, `user`, `assignment`, `homework`, `lesson`).
 - **`src/shared/`** — перевикористовуваний інфраструктурний код: Axios-клієнт (`api/client.ts`), моки даних (`api/mocks/`), асети, типізовані Redux-хуки (`model/redux.ts`) та базовий UI (`ui/Section.tsx`).
-- **`src/components/`** — додаткові UI-компоненти з домашніх та практичних робіт.
 - **`server.js`** — локальний сервер Express.
 
 ---
@@ -125,13 +124,14 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### Класна робота за 03.12.2026 (classwork-03-12-2026):
+### Домашня робота за 03.12.2026 (`hw-03-12-2026`, на основі класної роботи `classwork-03-12-2026`):
 
-- Рефакторинг проєкту на архітектуру **Feature-Sliced Design (FSD Lite)** з ізоляцією слайсів через Public API (`index.ts`).
-- Встановлено пакет `tailwind-variants`.
-- Винесено інфраструктуру в `src/shared/` (`api/client`, `api/mocks`, `assets`, `model/redux`, `ui/Section`).
-- Сформовано сутність `src/entities/course/` (`coursesApi`, `coursesSlice`, `selectors`, `calculateProgress`, `toggleCourseModule`, `CourseCard`, `CourseProgress`, `CourseProgressWrapper`, `CourseProgressSkeleton`, `ModulesLeft`).
-- Винесено фічі в `src/features/`: `auth`, `edit-profile`, `focus-timer` (з окремим хуком `useTimer` та скиданням таймера), `theme-switch` (із збереженням теми в `localStorage`).
-- Організовано шар `src/app/` (`App.tsx`, `index.css`, `layouts/`, `router/`, `store/store.ts`) та FSD-сторінки (`home`, `login`, `dashboard`, `courses-search`) зі збереженням усього функціоналу попередніх домашніх робіт.
+- Повний рефакторинг усього проєкту на архітектуру **Feature-Sliced Design (FSD Lite)** відповідно до чекліста без додавання нових технологій.
+- **Шар `shared/`**: інфраструктурний Axios-клієнт (`api/client.ts`), моки даних (`api/mocks/` без висхідних залежностей), асети, типізовані Redux-хуки (`model/redux.ts`) та базовий UI (`ui/Section.tsx`).
+- **Шар `entities/`**: повністю оформлені сутності `course`, `user`, `assignment`, `homework`, `lesson` з ізольованими `api/`, `lib/`, `model/`, `ui/` та Public API (`index.ts`). Усі мережеві виклики винесені з компонентів і сторінок у файли `*Api.ts`, а логіка обчислень і фільтрації — у чисті функції в `lib/` та селектори `model/selectors.ts`.
+- **Шар `features/`**: інтерактивні фічі `auth`, `edit-profile` (зі схемою валідації у `model/editProfileSchema.ts` та `ProfileEditor`), `focus-timer`, `theme-switch`, `course-review` (без перехресного імпорту `features/auth`, дані авторизації передаються зі сторінки через пропси), `study-reminder` та `study-logs`.
+- **Шар `pages/`**: усі 8 сторінок (`home`, `login`, `dashboard`, `courses-search`, `course-details`, `edit-profile`, `assignments`, `schedule`) переведені в папки-слайси з іменованим експортом через `index.ts` і працюють як композиція шарів.
+- **Шар `app/`**: `App.tsx`, глобальні стилі (`index.css`, `App.css`), `layouts/`, `router/` (імпорти сторінок лише через Public API), `store/store.ts` (`coursesReducer` із `@/entities/course`, `userReducer` із `@/entities/user`). Видалено застарілі папки `src/components/`, `src/app/store/slices/`, `src/hooks/`, `src/context/`, `src/layouts/`, `src/data/`.
+- Пройдено фінальну самоперевірку FSD (заборона глибоких, висхідних і перехресних імпортів, відсутність прямих `api.` викликів у UI) та чисту збірку `npm run build` (`tsc -b && vite build`).
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої чи практичної роботи:

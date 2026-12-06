@@ -2,11 +2,9 @@ import { Suspense, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 
-import api from "@/shared/api/client";
-import {
-  assignmentsData,
-  type Assignment,
-} from "@/shared/api/mocks/assignments";
+import { assignmentsData } from "@/shared/api/mocks/assignments";
+import { initialHomeworkList } from "@/shared/api/mocks/homework";
+import { lessonsData } from "@/shared/api/mocks/lessons";
 import { useAppDispatch, useAppSelector } from "@/shared/model/redux";
 import { Section } from "@/shared/ui";
 
@@ -15,85 +13,37 @@ import {
   CourseProgressWrapper,
   fetchCoursesThunk,
   selectCourse,
+  selectCoursesState,
+  selectFilteredCourses,
   setSearchQuery,
 } from "@/entities/course";
+import {
+  selectUserProfile,
+  updateProfile,
+  UserProfile,
+} from "@/entities/user";
+import {
+  AssignmentCard,
+  AssignmentDetails,
+  AssignmentDetailsSkeleton,
+  assignmentsApi,
+  type Assignment,
+} from "@/entities/assignment";
+import {
+  HomeworkCard,
+  markHomeworkCompleted,
+  type HomeworkItem,
+} from "@/entities/homework";
+import { LessonCard } from "@/entities/lesson";
 
 import { FocusTimer } from "@/features/focus-timer";
-
-import { updateProfile } from "@/app/store/slices/userSlice";
-
-import HomeworkCard from "@/components/HomeworkCard";
-import LessonCard from "@/components/LessonCard";
-import UserProfile from "@/components/UserProfile";
-import StudyReminder from "@/components/StudyReminder";
-import AssignmentCard from "@/components/AssignmentCard";
-import AssignmentDetails from "@/components/AssignmentDetails";
-import AssignmentDetailsSkeleton from "@/components/AssignmentDetailsSkeleton";
-import "@/App.css";
-
-const fetchAssignments = async (): Promise<Assignment[]> => {
-  const response = await api.get("/api/assignments");
-  return response.data;
-};
-
-// Домашні завдання з Practice_24_09_2026
-const initialHomeworkList = [
-  {
-    id: 1,
-    title: "Створення першого React додатку",
-    course: "React JS",
-    isCompleted: true,
-    score: 11,
-  },
-  {
-    id: 2,
-    title: "Опціональні пропси та умовний рендеринг",
-    course: "React JS",
-    isCompleted: true,
-    score: 12,
-  },
-  {
-    id: 3,
-    title: "Розробка REST API контролерів",
-    course: "ASP.NET Core",
-    isCompleted: false,
-  },
-];
-
-// Розклад занять з HW_24_09_to_02_10_2026
-const lessonsData = [
-  {
-    id: 1,
-    topic: "Основи React та синтаксис JSX",
-    date: "24 Вересня 2026, 18:30",
-    isOnline: true,
-    zoomLink: "https://zoom.us/j/111222333",
-  },
-  {
-    id: 2,
-    topic: "Компонентний підхід та типізація Props",
-    date: "26 Вересня 2026, 18:30",
-    isOnline: false,
-  },
-  {
-    id: 3,
-    topic: "Стилізація компонентів та умовний рендеринг",
-    date: "29 Вересня 2026, 18:30",
-    isOnline: true,
-    zoomLink: "https://zoom.us/j/444555666",
-  },
-  {
-    id: 4,
-    topic: "Робота з масивами та метод .map()",
-    date: "01 Жовтня 2026, 18:30",
-    isOnline: false,
-  },
-];
+import { StudyReminder } from "@/features/study-reminder";
 
 export function DashboardPage() {
   const dispatch = useAppDispatch();
-  const { items, selectedCourseId, searchQuery, status, error } =
-    useAppSelector((state) => state.courses);
+  const { selectedCourseId, searchQuery, status, error } =
+    useAppSelector(selectCoursesState);
+  const filteredCourses = useAppSelector(selectFilteredCourses);
 
   useEffect(() => {
     if (status === "idle") {
@@ -101,33 +51,29 @@ export function DashboardPage() {
     }
   }, [status, dispatch]);
 
-  // Профіль студента з глобального стану Redux
-  const userProfile = useAppSelector((state) => state.user.profile);
+  const userProfile = useAppSelector(selectUserProfile);
 
   const handleTransfer = () => {
     dispatch(updateProfile({ isOnline: !userProfile.isOnline }));
   };
 
-  const handleTurnInHomework = (hwId: number) => {
-    setHomeworkList((prev) =>
-      prev.map((hw) =>
-        hw.id === hwId ? { ...hw, isCompleted: true, score: 11 } : hw,
-      ),
-    );
-  };
-  const [homeworkList, setHomeworkList] = useState(initialHomeworkList);
+  const [homeworkList, setHomeworkList] = useState<HomeworkItem[]>(() =>
+    initialHomeworkList.slice(0, 3),
+  );
   const [selectedAssignmentId, setSelectedAssignmentId] = useState<
     string | null
   >(null);
 
+  const handleTurnInHomework = (hwId: number) => {
+    setHomeworkList((prev) => markHomeworkCompleted(prev, hwId));
+  };
+
   const { data: assignments = assignmentsData } = useQuery<Assignment[]>({
     queryKey: ["assignments"],
-    queryFn: fetchAssignments,
+    queryFn: assignmentsApi.getAll,
   });
 
-  const filteredCourses = items.filter((c) =>
-    c.title.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const previewLessons = lessonsData.slice(0, 4);
 
   const coursesContent =
     status === "loading" ? (
@@ -148,11 +94,8 @@ export function DashboardPage() {
 
   return (
     <div className="App p-4 max-w-7xl mx-auto">
-      {/* Головна сітка: Сайдбар зліва + Контент справа */}
       <div className="flex flex-col lg:flex-row gap-6 items-start">
-        {/* Сайдбар: Єдиний акуратний блок студента + прогрес курсу + таймер */}
         <aside className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
-          {/* Картка студента (UserProfile) */}
           <UserProfile />
 
           <Link
@@ -162,7 +105,6 @@ export function DashboardPage() {
             ✏️ Редагувати профіль
           </Link>
 
-          {/* Віджет групи та статусу з кнопкою перемикання */}
           <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
             <div>
               <span className="text-xs text-gray-500 uppercase font-semibold block">
@@ -186,16 +128,12 @@ export function DashboardPage() {
             </div>
           </div>
 
-          {/* Прогрес обраного курсу */}
           <CourseProgressWrapper id={selectedCourseId} />
 
-          {/* Таймер фокусування */}
           <FocusTimer />
         </aside>
 
-        {/* Основний робочий простір */}
         <main className="flex-1 flex flex-col gap-6 w-full min-w-0">
-          {/* Секція: Мої курси */}
           <Section title="Мої курси">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <input
@@ -214,9 +152,7 @@ export function DashboardPage() {
             <div className="flex flex-wrap">{coursesContent}</div>
           </Section>
 
-          {/* Двоколонкова сітка: Домашні завдання зліва + Розклад занять справа */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
-            {/* Секція: Мої домашні завдання */}
             <Section title="Мої домашні завдання">
               <div className="flex justify-end mb-2">
                 <Link
@@ -240,7 +176,6 @@ export function DashboardPage() {
               </div>
             </Section>
 
-            {/* Секція: Мої заняття */}
             <Section title="Мої заняття (Розклад)">
               <div className="flex justify-end mb-2">
                 <Link
@@ -251,7 +186,7 @@ export function DashboardPage() {
                 </Link>
               </div>
               <div className="lessons-list">
-                {lessonsData.map((lesson) => (
+                {previewLessons.map((lesson) => (
                   <LessonCard
                     key={lesson.id}
                     topic={lesson.topic}

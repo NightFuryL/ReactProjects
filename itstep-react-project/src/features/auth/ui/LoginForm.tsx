@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
 import { useAppDispatch } from "@/shared/model/redux";
-import { updateProfile } from "@/app/store/slices/userSlice";
+import { updateProfile } from "@/entities/user";
 
 import { authApi } from "../api/authApi";
 import { loginSchema, type LoginFormValues } from "../model/loginSchema";
