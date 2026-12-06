@@ -1,13 +1,16 @@
 import { Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import api from "../api/client";
-import { assignmentsData, type Assignment } from "../data/assignments";
-import { initialHomeworkList } from "../data/homework";
+import api from "../shared/api/client";
+import {
+  assignmentsData,
+  type Assignment,
+} from "../shared/api/mocks/assignments";
+import { initialHomeworkList } from "../shared/api/mocks/homework";
 import HomeworkCard from "../components/HomeworkCard";
 import AssignmentCard from "../components/AssignmentCard";
 import AssignmentDetails from "../components/AssignmentDetails";
 import AssignmentDetailsSkeleton from "../components/AssignmentDetailsSkeleton";
-import Section from "../components/Section";
+import { Section } from "@/shared/ui";
 import "../App.css";
 
 const fetchAssignments = async (): Promise<Assignment[]> => {

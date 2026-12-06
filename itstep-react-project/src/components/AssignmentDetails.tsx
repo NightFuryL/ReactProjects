@@ -1,10 +1,10 @@
 import { Suspense, use, useState, useOptimistic, useTransition } from "react";
 import toast from "react-hot-toast";
-import type { Assignment } from "../data/assignments";
-import { assignmentsData } from "../data/assignments";
+import type { Assignment } from "../shared/api/mocks/assignments";
+import { assignmentsData } from "../shared/api/mocks/assignments";
 import AssignmentDetailsSkeleton from "./AssignmentDetailsSkeleton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import api from "../api/client";
+import api from "../shared/api/client";
 
 const promiseMap = new Map<string, Promise<Assignment>>();
 
@@ -52,10 +52,9 @@ function AssignmentDetailsContent({
 
   const completeMutation = useMutation({
     mutationFn: async () => {
-      const response = await api.patch(
-        `/api/assignments/${assignment.id}`,
-        { status: "Здано" },
-      );
+      const response = await api.patch(`/api/assignments/${assignment.id}`, {
+        status: "Здано",
+      });
       return response.data;
     },
     onSuccess: () => {
@@ -108,7 +107,9 @@ function AssignmentDetailsContent({
         </div>
 
         <div>
-          <span className="font-semibold text-gray-900 block">Опис завдання:</span>
+          <span className="font-semibold text-gray-900 block">
+            Опис завдання:
+          </span>
           <p className="text-gray-600 leading-relaxed">
             {optimisticAssignment.description}
           </p>

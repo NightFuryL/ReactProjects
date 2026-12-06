@@ -25,7 +25,7 @@
 
 ### Основний технологічний стек:
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide React
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Tailwind Variants, Lucide React
 - **Управління станом:** Redux Toolkit, React Context API, TanStack Query (React Query)
 - **Форми та валідація:** React Hook Form, Zod, React Select
 - **Мережевий шар:** Axios (з автоматичними перехоплювачами / Interceptors)
@@ -69,9 +69,12 @@
 
 ### Структура робочої директорії [`itstep-react-project`](./itstep-react-project):
 
-- **`src/components/`** — модульні UI-компоненти:
-- **`src/api/`** — екземпляр Axios, робота з заголовками Authorization, `withCredentials` та перехоплення 401 помилок.
-- **`src/data/`** — джерела даних за замовчуванням.
+- **`src/app/`** — ініціалізація застосунку: `App.tsx`, глобальні стилі `index.css`, лейаути (`Header`, `MainLayout`), роутинг (`router`, `ProtectedRoute`, `PublicRoute`) та конфігурація Redux store.
+- **`src/pages/`** — сторінки застосунку (`home`, `login`, `dashboard`, `courses-search` у FSD-структурі, а також `AssignmentsPage`, `CourseDetailsPage`, `EditProfilePage`, `SchedulePage`).
+- **`src/features/`** — інтерактивні бізнес-фічі з Public API (`auth`, `edit-profile`, `focus-timer`, `theme-switch`).
+- **`src/entities/`** — бізнес-сутності (`course`: `coursesApi`, `coursesSlice`, `selectors`, `lib`, UI-компоненти `CourseCard`, `CourseProgress`, `ModulesLeft`).
+- **`src/shared/`** — перевикористовуваний інфраструктурний код: Axios-клієнт (`api/client.ts`), моки даних (`api/mocks/`), асети, типізовані Redux-хуки (`model/redux.ts`) та базовий UI (`ui/Section.tsx`).
+- **`src/components/`** — додаткові UI-компоненти з домашніх та практичних робіт.
 - **`server.js`** — локальний сервер Express.
 
 ---
@@ -122,11 +125,13 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### Домашня робота за 26.11.2026 (hw-26-11-2026):
+### Класна робота за 03.12.2026 (classwork-03-12-2026):
+
+- Рефакторинг проєкту на архітектуру **Feature-Sliced Design (FSD Lite)** з ізоляцією слайсів через Public API (`index.ts`).
+- Встановлено пакет `tailwind-variants`.
+- Винесено інфраструктуру в `src/shared/` (`api/client`, `api/mocks`, `assets`, `model/redux`, `ui/Section`).
+- Сформовано сутність `src/entities/course/` (`coursesApi`, `coursesSlice`, `selectors`, `calculateProgress`, `toggleCourseModule`, `CourseCard`, `CourseProgress`, `CourseProgressWrapper`, `CourseProgressSkeleton`, `ModulesLeft`).
+- Винесено фічі в `src/features/`: `auth`, `edit-profile`, `focus-timer` (з окремим хуком `useTimer` та скиданням таймера), `theme-switch` (із збереженням теми в `localStorage`).
+- Організовано шар `src/app/` (`App.tsx`, `index.css`, `layouts/`, `router/`, `store/store.ts`) та FSD-сторінки (`home`, `login`, `dashboard`, `courses-search`) зі збереженням усього функціоналу попередніх домашніх робіт.
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої чи практичної роботи:
-
-![Немає фото](images/1.png)
->
-![Немає фото](images/2.png)
->

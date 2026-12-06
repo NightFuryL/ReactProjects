@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { Star, MessageSquarePlus, Lock, CheckCircle2 } from "lucide-react";
 import toast from "react-hot-toast";
-import useAuth from "../hooks/useAuth";
-import { initialReviewsData, type Review } from "../data/reviews";
+import { useAuth } from "@/features/auth";
+import { initialReviewsData, type Review } from "../shared/api/mocks/reviews";
 
 interface CourseReviewProps {
   courseId?: string;
@@ -57,7 +57,9 @@ export default function CourseReview({
   // Розрахунок середнього рейтингу
   const avgRating =
     reviews.length > 0
-      ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
+      ? (
+          reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
+        ).toFixed(1)
       : "5.0";
 
   return (
@@ -76,7 +78,9 @@ export default function CourseReview({
         <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
           <Star className="w-5 h-5 fill-amber-400 text-amber-500" />
           <span className="text-lg font-bold text-amber-900">{avgRating}</span>
-          <span className="text-xs text-amber-700">({reviews.length} відгуків)</span>
+          <span className="text-xs text-amber-700">
+            ({reviews.length} відгуків)
+          </span>
         </div>
       </div>
 
@@ -95,7 +99,8 @@ export default function CourseReview({
                 Дякуємо за ваш відгук!
               </div>
               <p className="text-sm mt-1 text-emerald-700">
-                Ваша оцінка ({rating} ★) та коментар успішно додані до списку відгуків.
+                Ваша оцінка ({rating} ★) та коментар успішно додані до списку
+                відгуків.
               </p>
               <button
                 type="button"
@@ -177,7 +182,8 @@ export default function CourseReview({
                   Залишати відгуки можуть лише авторизовані користувачі
                 </p>
                 <p className="text-xs text-amber-700 mt-0.5">
-                  Увійдіть у свій обліковий запис студента, щоб поділитися враженнями про курс.
+                  Увійдіть у свій обліковий запис студента, щоб поділитися
+                  враженнями про курс.
                 </p>
               </div>
             </div>
@@ -200,7 +206,8 @@ export default function CourseReview({
 
         {reviews.length === 0 ? (
           <p className="text-sm text-gray-500 py-6 text-center bg-gray-50 rounded-xl border border-dashed border-gray-200">
-            Поки що немає відгуків про цей курс. Будьте першим, хто поділиться своєю думкою!
+            Поки що немає відгуків про цей курс. Будьте першим, хто поділиться
+            своєю думкою!
           </p>
         ) : (
           <div className="flex flex-col gap-3">
