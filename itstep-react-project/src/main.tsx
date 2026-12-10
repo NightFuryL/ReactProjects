@@ -18,12 +18,25 @@ const queryClient = new QueryClient({
   },
 });
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <App />
-      </QueryClientProvider>
-    </Provider>
-  </StrictMode>,
-);
+async function enableMocking() {
+  if (import.meta.env.DEV) {
+    try {
+      const { worker } = await import("@/shared/api/mocks/browser.ts");
+      await worker.start({ onUnhandledFrame: "bypass" });
+    } catch (error) {
+      console.error("MSW failed to start: ", error);
+    }
+  }
+}
+
+enableMocking().finally(() => {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <Provider store={store}>
+        <QueryClientProvider client={queryClient}>
+          <App />
+        </QueryClientProvider>
+      </Provider>
+    </StrictMode>,
+  );
+});
