@@ -25,7 +25,7 @@
 
 ### Основний технологічний стек:
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Tailwind Variants, Lucide React
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Tailwind Variants, React Window, Lucide React
 - **Управління станом:** Redux Toolkit, React Context API, TanStack Query (React Query)
 - **Форми та валідація:** React Hook Form, Zod, React Select
 - **Мережевий шар:** Axios (з автоматичними перехоплювачами / Interceptors)
@@ -71,7 +71,7 @@
 
 - **`src/app/`** — ініціалізація застосунку: `App.tsx`, глобальні стилі (`index.css`, `App.css`), лейаути (`Header`, `MainLayout`), роутинг (`router`, `ProtectedRoute`, `PublicRoute`) та збірка Redux store (`store.ts`).
 - **`src/pages/`** — сторінки-слайси з Public API (`home`, `login`, `dashboard`, `courses-search`, `course-details`, `edit-profile`, `assignments`, `schedule`).
-- **`src/features/`** — інтерактивні бізнес-фічі з Public API (`auth`, `edit-profile`, `focus-timer`, `theme-switch`, `course-review`, `study-reminder`, `study-logs`).
+- **`src/features/`** — інтерактивні бізнес-фічі з Public API (`auth`, `edit-profile`, `focus-timer`, `theme-switch`, `course-review`, `course-search`, `study-reminder`, `study-logs`).
 - **`src/entities/`** — бізнес-сутності з `api/`, `lib/`, `model/`, `ui/` та `index.ts` (`course`, `user`, `assignment`, `homework`, `lesson`).
 - **`src/shared/`** — перевикористовуваний інфраструктурний код: Axios-клієнт (`api/client.ts`), моки даних (`api/mocks/`), асети, типізовані Redux-хуки (`model/redux.ts`) та базовий UI (`ui/Section.tsx`).
 - **`server.js`** — локальний сервер Express.
@@ -124,7 +124,12 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### Домашня(вона є і практичною) робота за 10.12.2026 (`hw-10-12-2026`):
+### Класна робота за 17.12.2026 (`classwork-17-12-2026`):
+
+- Додано Code Splitting через `React.lazy` для `DashboardPage` у `src/app/router/router.tsx` та обгортку `Suspense` у `src/app/layouts/MainLayout.tsx`.
+- Встановлено `react-window` та реалізовано віртуалізацію списку курсів (`CourseRow`, `useCourses`, `Course`) у `src/entities/course/`.
+- Створено фічу `src/features/course-search/` (`useCourseSearch` із debounce, `useMemo` та `useCallback`; `CourseSearchInput` із `React.memo`).
+- Оновлено сторінку `src/pages/courses-search/CoursesSearchPage.tsx` під віртуалізований список курсів (`List` із `react-window`) та додано ендпоінт `GET /api/courses/catalog` у `server.js` і MSW `handlers.ts`.
 
 ### Підтвердження виконання (Скріншоти та результати тестування) для домашньої або практичної роботи:
 

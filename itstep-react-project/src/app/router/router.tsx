@@ -1,8 +1,9 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 
 import { HomePage } from "@/pages/home";
 import { LoginPage } from "@/pages/login";
-import { DashboardPage } from "@/pages/dashboard";
+// import { DashboardPage } from "@/pages/dashboard";
 import { CoursesSearchPage } from "@/pages/courses-search";
 import { EditProfilePage } from "@/pages/edit-profile";
 import { AssignmentsPage } from "@/pages/assignments";
@@ -13,6 +14,10 @@ import { MainLayout } from "../layouts/MainLayout";
 
 import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicRoute } from "./PublicRoute";
+
+const DashboardPage = lazy(() =>
+  import("@/pages/dashboard").then((m) => ({ default: m.DashboardPage })),
+);
 
 export const router = createBrowserRouter([
   {

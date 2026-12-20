@@ -13,4 +13,11 @@ export {
   selectCourse,
   setSearchQuery,
 } from "./model/coursesSlice";
-export type { CourseDetails, Module, SearchCourseResult } from "./model/types";
+export type {
+  Course,
+  CourseDetails,
+  Module,
+  SearchCourseResult,
+} from "./model/types";
+export { useCourses } from "./api/useCourses";
+export { CourseRow } from "./ui/CourseRow";

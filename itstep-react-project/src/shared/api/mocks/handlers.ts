@@ -92,6 +92,11 @@ export const handlers = [
     });
   }),
 
+  http.get("*/api/courses/catalog", ({ request }) => {
+    const catalog = mockCourses.map(({ id, title }) => ({ id, title }));
+    return HttpResponse.json(catalog, { headers: getCorsHeaders(request) });
+  }),
+
   http.get("*/api/courses/search", ({ request }) => {
     const url = new URL(request.url);
     const query = (url.searchParams.get("q") || "").trim().toLowerCase();
