@@ -16,3 +16,8 @@ export interface SearchCourseResult {
   id: string;
   title: string;
 }
+
+export interface Course {
+  id: string;
+  title: string;
+}

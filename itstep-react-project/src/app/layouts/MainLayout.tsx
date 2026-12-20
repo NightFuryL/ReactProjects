@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router";
 
 import { useThemeState } from "@/features/theme-switch";
@@ -13,7 +14,9 @@ export function MainLayout() {
     >
       <Header />
       <main>
-        <Outlet />
+        <Suspense fallback={<div>Завантаження сторінки</div>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

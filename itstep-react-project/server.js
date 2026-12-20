@@ -197,6 +197,16 @@ app.patch('/api/courses/:id/toggle-module', (req, res) => {
         res.json({ message: 'Статус збережено', course: targetCourse });
     });
 });
+app.get('/api/courses/catalog', async (req, res) => {
+    try {
+        const courses = await readCoursesFromFile();
+        const catalog = courses.map(({ id, title }) => ({ id, title }));
+        res.json(catalog);
+    } catch (error) {
+        console.error('Помилка читання файлу курсів:', error);
+        res.status(500).json({ message: 'Не вдалося завантажити каталог курсів' });
+    }
+});
 app.get('/api/courses/search', async (req, res) => {
     try {
         const query = (req.query.q || '').toString().trim().toLowerCase();
