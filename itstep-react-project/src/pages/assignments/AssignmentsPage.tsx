@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { assignmentsData } from "@/shared/api/mocks/assignments";
@@ -34,18 +34,25 @@ export function AssignmentsPage() {
     queryFn: assignmentsApi.getAll,
   });
 
-  const handleTurnInHomework = (hwId: number) => {
+  const handleTurnInHomework = useCallback((hwId: number) => {
     setHomeworkList((prev) => markHomeworkCompleted(prev, hwId));
-  };
+  }, []);
 
-  const filteredAssignments = filterAssignmentsByStatus(
-    assignments,
-    filterStatus,
+  const handleSelectAssignment = useCallback((assignmentId: string) => {
+    setSelectedAssignmentId(assignmentId);
+  }, []);
+
+  const filteredAssignments = useMemo(
+    () => filterAssignmentsByStatus(assignments, filterStatus),
+    [assignments, filterStatus],
   );
 
-  const completedCount =
-    homeworkList.filter((h) => h.isCompleted).length +
-    assignments.filter((a) => a.status === "Здано").length;
+  const completedCount = useMemo(
+    () =>
+      homeworkList.filter((h) => h.isCompleted).length +
+      assignments.filter((a) => a.status === "Здано").length,
+    [homeworkList, assignments],
+  );
   const totalCount = homeworkList.length + assignments.length;
 
   return (
@@ -75,11 +82,12 @@ export function AssignmentsPage() {
           {homeworkList.map((hw) => (
             <HomeworkCard
               key={hw.id}
+              id={hw.id}
               title={hw.title}
               course={hw.course}
               isCompleted={hw.isCompleted}
               score={hw.score}
-              onToggleComplete={() => handleTurnInHomework(hw.id)}
+              onToggleComplete={handleTurnInHomework}
             />
           ))}
         </div>
@@ -135,7 +143,7 @@ export function AssignmentsPage() {
                 issueDate={assignment.issueDate}
                 status={assignment.status}
                 isSelected={selectedAssignmentId === assignment.id}
-                onClick={() => setSelectedAssignmentId(assignment.id)}
+                onSelect={handleSelectAssignment}
               />
             ))}
             {filteredAssignments.length === 0 && (

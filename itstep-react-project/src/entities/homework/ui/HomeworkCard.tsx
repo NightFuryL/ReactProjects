@@ -1,14 +1,17 @@
+import { memo } from "react";
 import clsx from "clsx";
 
 export interface HomeworkCardProps {
+  id: number;
   title: string;
   course: string;
   isCompleted: boolean;
   score?: number;
-  onToggleComplete?: () => void;
+  onToggleComplete?: (id: number) => void;
 }
 
-export function HomeworkCard({
+export const HomeworkCard = memo(function HomeworkCard({
+  id,
   title,
   course,
   isCompleted,
@@ -34,7 +37,7 @@ export function HomeworkCard({
           <button
             type="button"
             className="submit-btn"
-            onClick={onToggleComplete}
+            onClick={() => onToggleComplete?.(id)}
           >
             Здати роботу
           </button>
@@ -42,4 +45,4 @@ export function HomeworkCard({
       </div>
     </div>
   );
-}
+});

@@ -3,12 +3,7 @@ import { createBrowserRouter } from "react-router";
 
 import { HomePage } from "@/pages/home";
 import { LoginPage } from "@/pages/login";
-// import { DashboardPage } from "@/pages/dashboard";
 import { CoursesSearchPage } from "@/pages/courses-search";
-import { EditProfilePage } from "@/pages/edit-profile";
-import { AssignmentsPage } from "@/pages/assignments";
-import { SchedulePage } from "@/pages/schedule";
-import { CourseDetailsPage } from "@/pages/course-details";
 
 import { MainLayout } from "../layouts/MainLayout";
 
@@ -17,6 +12,20 @@ import { PublicRoute } from "./PublicRoute";
 
 const DashboardPage = lazy(() =>
   import("@/pages/dashboard").then((m) => ({ default: m.DashboardPage })),
+);
+const EditProfilePage = lazy(() =>
+  import("@/pages/edit-profile").then((m) => ({ default: m.EditProfilePage })),
+);
+const AssignmentsPage = lazy(() =>
+  import("@/pages/assignments").then((m) => ({ default: m.AssignmentsPage })),
+);
+const SchedulePage = lazy(() =>
+  import("@/pages/schedule").then((m) => ({ default: m.SchedulePage })),
+);
+const CourseDetailsPage = lazy(() =>
+  import("@/pages/course-details").then((m) => ({
+    default: m.CourseDetailsPage,
+  })),
 );
 
 export const router = createBrowserRouter([

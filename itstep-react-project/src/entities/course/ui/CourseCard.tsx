@@ -1,13 +1,16 @@
+import { memo } from "react";
 import { type Module } from "../model/types";
 
 interface CourseCardProps {
+  id: string;
   title: string;
   completedModules: number;
   modules: Module[];
-  onSelect: () => void;
+  onSelect: (courseId: string) => void;
 }
 
-export function CourseCard({
+export const CourseCard = memo(function CourseCard({
+  id,
   title,
   completedModules,
   modules,
@@ -15,7 +18,7 @@ export function CourseCard({
 }: CourseCardProps) {
   return (
     <div
-      onClick={onSelect}
+      onClick={() => onSelect(id)}
       className="p-5 m-2 rounded-lg border-2 shadow-sm transition-all border-blue-400 hover:shadow-md w-72 cursor-pointer"
     >
       <h2 className="text-xl font-bold">{title}</h2>
@@ -24,4 +27,4 @@ export function CourseCard({
       </p>
     </div>
   );
-}
+});

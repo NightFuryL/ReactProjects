@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { memo, useState, useRef, useEffect } from "react";
 import toast from "react-hot-toast";
 
-export function StudyReminder() {
+export const StudyReminder = memo(function StudyReminder() {
   const [text, setText] = useState("хуки ");
   const [seconds, setSeconds] = useState<number>(5);
   const [isRunning, setIsRunning] = useState(false);
@@ -93,4 +93,4 @@ export function StudyReminder() {
       </div>
     </div>
   );
-}
+});

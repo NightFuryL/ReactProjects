@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { CheckCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -12,16 +12,16 @@ export interface AssignmentCardProps {
   issueDate: string;
   status?: AssignmentStatus;
   isSelected?: boolean;
-  onClick?: () => void;
+  onSelect?: (id: string) => void;
 }
 
-export function AssignmentCard({
+export const AssignmentCard = memo(function AssignmentCard({
   id,
   courseTitle,
   issueDate,
   status = "Не здано",
   isSelected,
-  onClick,
+  onSelect,
 }: AssignmentCardProps) {
   const queryClient = useQueryClient();
 
@@ -85,7 +85,7 @@ export function AssignmentCard({
 
   return (
     <div
-      onClick={onClick}
+      onClick={() => id && onSelect?.(id)}
       className={`p-4 rounded-xl border transition-all cursor-pointer ${
         isSelected
           ? "border-blue-500 bg-blue-50/60 shadow-sm ring-2 ring-blue-400"
@@ -127,4 +127,4 @@ export function AssignmentCard({
       </p>
     </div>
   );
-}
+});
