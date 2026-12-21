@@ -124,13 +124,26 @@ npm run dev
 
 ## 🚀 Остання робота
 
-### Класна робота за 17.12.2026 (`classwork-17-12-2026`):
+### Домашня робота за 17.12.2026 (`hw-17-12-2026`): Оптимізація продуктивності React-проєкту
 
-- Додано Code Splitting через `React.lazy` для `DashboardPage` у `src/app/router/router.tsx` та обгортку `Suspense` у `src/app/layouts/MainLayout.tsx`.
-- Встановлено `react-window` та реалізовано віртуалізацію списку курсів (`CourseRow`, `useCourses`, `Course`) у `src/entities/course/`.
-- Створено фічу `src/features/course-search/` (`useCourseSearch` із debounce, `useMemo` та `useCallback`; `CourseSearchInput` із `React.memo`).
-- Оновлено сторінку `src/pages/courses-search/CoursesSearchPage.tsx` під віртуалізований список курсів (`List` із `react-window`) та додано ендпоінт `GET /api/courses/catalog` у `server.js` і MSW `handlers.ts`.
+- **Code Splitting (`React.lazy` + `Suspense`)**: переведено на ліниве завантаження другорядні сторінки `EditProfilePage`, `CourseDetailsPage`, `AssignmentsPage`, `SchedulePage` (на додачу до `DashboardPage`), головний `MainLayout`, `HomePage` і `LoginPage` залишено на статичному імпорті, а в `MainLayout` додано індикатор завантаження зі спінером (`PageLoader`). Головний JS-бандл зменшився з **760.11 kB** (gzip 241.46 kB) до **381.08 kB** (gzip 118.40 kB).
+- **Мемоїзація (`useMemo`, `React.memo`, `useCallback`, `createSelector`)**:
+  - `createSelector` для `selectFilteredCourses` у `entities/course/model/selectors.ts`, `useMemo` для фільтрації та підрахунку прогресу в `AssignmentsPage` і `SchedulePage`, винесено константу `PREVIEW_LESSONS` у `DashboardPage`.
+  - `React.memo` для повторюваних карток (`CourseCard`, `HomeworkCard`, `AssignmentCard`, `LessonCard`) та віджетів (`FocusTimer`, `StudyReminder`).
+  - `useCallback` для обробників (`handleSelectCourse`, `handleTurnInHomework`, `handleSelectAssignment`) і усунуто інлайн-стрілки в JSX, щоб не ламати мемоїзацію.
+- **Коментар (що оптимізували, чому та що свідомо не мемоїзували)**:
+  Було оптимізовано завантаження другорядних маршрутів через `React.lazy`, оскільки `EditProfilePage` (із `react-select`, `react-hook-form`, `zod`) та сторінки деталей/розкладу/завдань не потрібні на першому екрані та суттєво збільшували стартовий бандл. Також мемоїзовано списки карток, віджети `FocusTimer`/`StudyReminder` і фільтрацію масивів, бо при зміні непов'язаного стейту на `DashboardPage` (наприклад, статусу Онлайн/Офлайн чи пошуку) або виборі завдання на `AssignmentsPage` усі ці компоненти раніше зайво перерендерювалися. Свідомо **не мемоїзували** простий контейнер `Section` (він завжди отримує новий `children` і має мінімальну вартість рендеру) та елементарну арифметику на кшталт `totalCount = homeworkList.length + assignments.length`, де накладні витрати `useMemo` перевищують саме обчислення.
 
-### Підтвердження виконання (Скріншоти та результати тестування) для домашньої або практичної роботи:
+### Підтвердження виконання (Скріншоти «До / Після»):
 
-![немає фото](./images/1.png)
+#### 1. React DevTools Profiler (Flamegraph)
+- **До (`main`):**
+  ![Profiler До](./images/before-profiler.png)
+- **Після (`hw-17-12-2026`):**
+  ![Profiler Після](./images/after-profiler.png)
+
+#### 2. DevTools → Network (JS-чанки)
+- **До (`main`):**
+  ![Network До](./images/before-network.png)
+- **Після (`hw-17-12-2026` — підвантаження окремого JS-чанка на вимогу):**
+  ![Network Після](./images/after-network.png)

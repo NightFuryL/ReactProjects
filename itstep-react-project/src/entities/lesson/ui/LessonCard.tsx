@@ -1,3 +1,4 @@
+import { memo } from "react";
 import clsx from "clsx";
 
 export interface LessonCardProps {
@@ -7,7 +8,7 @@ export interface LessonCardProps {
   zoomLink?: string;
 }
 
-export function LessonCard({
+export const LessonCard = memo(function LessonCard({
   topic,
   date,
   isOnline,
@@ -44,4 +45,4 @@ export function LessonCard({
       )}
     </div>
   );
-}
+});

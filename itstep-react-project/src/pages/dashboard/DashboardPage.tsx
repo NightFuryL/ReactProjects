@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 
@@ -39,6 +39,8 @@ import { LessonCard } from "@/entities/lesson";
 import { FocusTimer } from "@/features/focus-timer";
 import { StudyReminder } from "@/features/study-reminder";
 
+const PREVIEW_LESSONS = lessonsData.slice(0, 4);
+
 export function DashboardPage() {
   const dispatch = useAppDispatch();
   const { selectedCourseId, searchQuery, status, error } =
@@ -64,16 +66,25 @@ export function DashboardPage() {
     string | null
   >(null);
 
-  const handleTurnInHomework = (hwId: number) => {
+  const handleSelectCourse = useCallback(
+    (courseId: string) => {
+      dispatch(selectCourse(courseId));
+    },
+    [dispatch],
+  );
+
+  const handleTurnInHomework = useCallback((hwId: number) => {
     setHomeworkList((prev) => markHomeworkCompleted(prev, hwId));
-  };
+  }, []);
+
+  const handleSelectAssignment = useCallback((assignmentId: string) => {
+    setSelectedAssignmentId(assignmentId);
+  }, []);
 
   const { data: assignments = assignmentsData } = useQuery<Assignment[]>({
     queryKey: ["assignments"],
     queryFn: assignmentsApi.getAll,
   });
-
-  const previewLessons = lessonsData.slice(0, 4);
 
   const coursesContent =
     status === "loading" ? (
@@ -84,8 +95,11 @@ export function DashboardPage() {
       filteredCourses.map((course) => (
         <CourseCard
           key={course.id}
-          {...course}
-          onSelect={() => dispatch(selectCourse(course.id))}
+          id={course.id}
+          title={course.title}
+          completedModules={course.completedModules}
+          modules={course.modules}
+          onSelect={handleSelectCourse}
         />
       ))
     ) : (
@@ -166,11 +180,12 @@ export function DashboardPage() {
                 {homeworkList.map((hw) => (
                   <HomeworkCard
                     key={hw.id}
+                    id={hw.id}
                     title={hw.title}
                     course={hw.course}
                     isCompleted={hw.isCompleted}
                     score={hw.score}
-                    onToggleComplete={() => handleTurnInHomework(hw.id)}
+                    onToggleComplete={handleTurnInHomework}
                   />
                 ))}
               </div>
@@ -186,7 +201,7 @@ export function DashboardPage() {
                 </Link>
               </div>
               <div className="lessons-list">
-                {previewLessons.map((lesson) => (
+                {PREVIEW_LESSONS.map((lesson) => (
                   <LessonCard
                     key={lesson.id}
                     topic={lesson.topic}
@@ -210,7 +225,7 @@ export function DashboardPage() {
                     issueDate={assignment.issueDate}
                     status={assignment.status}
                     isSelected={selectedAssignmentId === assignment.id}
-                    onClick={() => setSelectedAssignmentId(assignment.id)}
+                    onSelect={handleSelectAssignment}
                   />
                 ))}
               </div>

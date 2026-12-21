@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { lessonsData } from "@/shared/api/mocks/lessons";
 import { Section } from "@/shared/ui";
@@ -14,8 +14,14 @@ import { StudyReminder } from "@/features/study-reminder";
 export function SchedulePage() {
   const [formatFilter, setFormatFilter] = useState<LessonFormatFilter>("all");
 
-  const filteredLessons = filterLessonsByFormat(lessonsData, formatFilter);
-  const { onlineCount, offlineCount } = countLessonsByFormat(lessonsData);
+  const filteredLessons = useMemo(
+    () => filterLessonsByFormat(lessonsData, formatFilter),
+    [formatFilter],
+  );
+  const { onlineCount, offlineCount } = useMemo(
+    () => countLessonsByFormat(lessonsData),
+    [],
+  );
 
   return (
     <div className="container mx-auto max-w-7xl px-4 py-8 flex flex-col gap-8">

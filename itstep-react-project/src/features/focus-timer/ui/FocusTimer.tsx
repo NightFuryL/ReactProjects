@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 
 import { formatTime } from "../lib/formatTime";
 import { useTimer } from "../model/useTimer";
 
-export function FocusTimer() {
+export const FocusTimer = memo(function FocusTimer() {
   const { seconds, isActive, start, stop, reset } = useTimer();
   const [note, setNote] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -78,4 +78,4 @@ export function FocusTimer() {
       </div>
     </div>
   );
-}
+});
